@@ -1,0 +1,23 @@
+# Saidas de compilacao
+bin/
+obj/
+dist/
+*.user
+.vs/
+*.log
+
+# Arquivos pessoais e de ferramentas
+CLAUDE.md
+.claude/
+graphify-out/
+*.bak*
+/ajustes*
+
+# Arquivos antigos (pre-HeadsetRoom) que ainda ficam na raiz e nao fazem parte do repositorio.
+# Com a barra inicial valem so para a raiz e nao pegam nada em src/, docs/ ou assets/.
+/bandeja-a50*
+/volume-unico*
+/osd-vidro*
+/teclas-volume*
+/painel/
+/bin/

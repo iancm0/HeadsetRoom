@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="40" x2="472" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DB9FF"/>
+      <stop offset="1" stop-color="#A58BFF"/>
+    </linearGradient>
+    <linearGradient id="bgDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2E7A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2A1470" stop-opacity="0.38"/>
+    </linearGradient>
+    <radialGradient id="glowTL" cx="130" cy="110" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBR" cx="400" cy="440" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E58CFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#E58CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBL" cx="90" cy="420" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5CE1FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#5CE1FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimBg" x1="60" y1="30" x2="450" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#F3E8FF" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+    <clipPath id="clipBg"><rect x="24" y="24" width="464" height="464" rx="108"/></clipPath>
+
+    <!-- forma do fone (uniao de tiara + conchas), usada em varias camadas -->
+    <g id="hs">
+      <path d="M106 318 V268 A150 150 0 0 1 406 268 V318 H366 V268 A110 110 0 0 0 146 268 V318 Z"/>
+      <rect x="84" y="262" width="88" height="150" rx="40"/>
+      <rect x="340" y="262" width="88" height="150" rx="40"/>
+    </g>
+    <clipPath id="clipHs"><use href="#hs"/></clipPath>
+
+    <filter id="fShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+      <feOffset dy="14" result="b"/>
+      <feFlood flood-color="#1C0E66" flood-opacity="0.42"/>
+      <feComposite in2="b" operator="in" result="sh"/>
+      <feComposite in="sh" in2="SourceAlpha" operator="out"/>
+    </filter>
+
+    <filter id="fGlass" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">
+      <!-- borda iluminada em cima/esquerda -->
+      <feOffset in="SourceAlpha" dx="5" dy="5" result="oTL"/>
+      <feComposite in="SourceAlpha" in2="oTL" operator="out" result="edgeTL"/>
+      <feGaussianBlur in="edgeTL" stdDeviation="0.8" result="edgeTLb"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.95"/>
+      <feComposite in2="edgeTLb" operator="in" result="rimTL"/>
+      <!-- reflexo fino embaixo/direita -->
+      <feOffset in="SourceAlpha" dx="-4" dy="-4" result="oBR"/>
+      <feComposite in="SourceAlpha" in2="oBR" operator="out" result="edgeBR"/>
+      <feGaussianBlur in="edgeBR" stdDeviation="0.8" result="edgeBRb"/>
+      <feFlood flood-color="#F2EAFF" flood-opacity="0.70"/>
+      <feComposite in2="edgeBRb" operator="in" result="rimBR"/>
+      <!-- brilho interno suave junto a borda -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="ba"/>
+      <feComponentTransfer in="ba" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+      <feComposite in="inv" in2="SourceAlpha" operator="in" result="innerEdge"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.5"/>
+      <feComposite in2="innerEdge" operator="in" result="innerGlow"/>
+      <feMerge>
+        <feMergeNode in="innerGlow"/>
+        <feMergeNode in="rimBR"/>
+        <feMergeNode in="rimTL"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="hsFill" x1="0" y1="90" x2="0" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="hsSheen" x1="120" y1="90" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- camada 1: fundo -->
+  <g clip-path="url(#clipBg)">
+    <rect x="24" y="24" width="464" height="464" fill="url(#bg)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#glowBL)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#glowBR)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#glowTL)"/>
+    <rect x="24" y="24" width="464" height="464" fill="url(#bgDeep)" transform="translate(0 0)"/>
+    <!-- camada 2: placa de vidro -->
+    <rect x="24" y="24" width="464" height="464" fill="url(#plate)"/>
+    <ellipse cx="256" cy="-60" rx="330" ry="250" fill="#FFFFFF" fill-opacity="0.13"/>
+  </g>
+  <rect x="26" y="26" width="460" height="460" rx="106" fill="none" stroke="url(#rimBg)" stroke-width="4"/>
+  <rect x="31" y="31" width="450" height="450" rx="101" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="6"/>
+
+  <!-- camada 3: fone de vidro -->
+  <use href="#hs" filter="url(#fShadow)"/>
+  <g opacity="0.30"><use href="#hs" fill="#FFFFFF"/></g>
+  <g clip-path="url(#clipHs)">
+    <!-- refracao: fundo ampliado e deslocado, mais claro -->
+    <g transform="translate(256 256) scale(1.16) translate(-256 -256) translate(-10 -16)" opacity="0.8">
+      <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+      <rect x="0" y="0" width="512" height="512" fill="url(#glowTL)"/>
+      <rect x="0" y="0" width="512" height="512" fill="#FFFFFF" fill-opacity="0.30"/>
+    </g>
+    <rect x="0" y="0" width="512" height="512" fill="url(#hsSheen)"/>
+  </g>
+  <use href="#hs" fill="#FFFFFF" filter="url(#fGlass)"/>
+</svg>

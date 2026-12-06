@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>HeadsetRoom</RootNamespace>
+    <AssemblyName>HeadsetRoom</AssemblyName>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <Version>0.1.0</Version>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <AssemblyTitle>HeadsetRoom</AssemblyTitle>
+    <Product>HeadsetRoom</Product>
+    <Description>Controle não oficial para fones na bandeja do Windows (compatível com Astro A50 Gen 4)</Description>
+    <Company>HeadsetRoom contributors</Company>
+    <Authors>HeadsetRoom contributors</Authors>
+    <Copyright>© 2026 HeadsetRoom contributors</Copyright>
+    <NeutralLanguage>pt-BR</NeutralLanguage>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WFO1000: avisa de propriedades de controles sem atributo do designer; o projeto nao usa o designer do Visual Studio. -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <!-- Icone: desenhado por outra pessoa/agente em assets\icone\headsetroom.ico. So entra se o arquivo existir. -->
+  <PropertyGroup>
+    <IconeCaminho>$(MSBuildProjectDirectory)\..\..\assets\icone\headsetroom.ico</IconeCaminho>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('$(IconeCaminho)')">
+    <ApplicationIcon>$(IconeCaminho)</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(IconeCaminho)')">
+    <EmbeddedResource Include="$(IconeCaminho)" LogicalName="HeadsetRoom.headsetroom.ico" />
+  </ItemGroup>
+
+</Project>

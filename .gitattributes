@@ -1,0 +1,15 @@
+# Deteccao automatica; o Git normaliza para LF no repositorio.
+* text=auto
+
+# Codigo e scripts do Windows ficam com CRLF na copia de trabalho (as ferramentas do Windows esperam isso);
+# texto de documentacao/dados fica com LF (diffs limpos no GitHub).
+*.cs    text eol=crlf
+*.csproj text eol=crlf
+*.ps1   text eol=crlf
+*.md    text eol=lf
+*.svg   text eol=lf
+*.json  text eol=lf
+
+# Binarios
+*.png   binary
+*.ico   binary
