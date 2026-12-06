@@ -10,8 +10,8 @@
     <AssemblyName>HeadsetRoom</AssemblyName>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
 
-    <Version>0.1.0</Version>
-    <InformationalVersion>0.1.0</InformationalVersion>
+    <Version>0.1.1</Version>
+    <InformationalVersion>0.1.1</InformationalVersion>
     <AssemblyTitle>HeadsetRoom</AssemblyTitle>
     <Product>HeadsetRoom</Product>
     <Description>Controle não oficial para fones na bandeja do Windows (compatível com Astro A50 Gen 4)</Description>
