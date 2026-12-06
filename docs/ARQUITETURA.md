@@ -42,7 +42,7 @@ O gancho de teclado do `TeclasVolume` vive numa thread própria (laço de mensag
 | `bateria.avisos` | níveis de aviso, ex. `[50, 20, 10]` |
 | `popups.mix`, `popups.volume`, `popups.bateria` | liga/desliga cada popup |
 | `popups.mix_invertido` | `true` inverte o lado Voz/Jogo do popup do mix |
-| `volume.sincronizar_game_voice`, `volume.sincronizar_mudo`, `volume.tomar_teclas`, `volume.aceitar_teclas_injetadas` (padrão false; ligar se o log disser "ignorada por ser injetada") | os de volume só são lidos ao iniciar |
+| `volume.sincronizar_game_voice`, `volume.sincronizar_mudo`, `volume.tomar_teclas`, `volume.aceitar_teclas_injetadas` (padrão true: teclados que mandam as teclas pelo app do fabricante, como o G HUB, chegam como "injetadas") | os de volume só são lidos ao iniciar |
 
 ## Escala do mix
 Driver (`IFone.LerMix`): 0 = tudo Voz ... 255 = tudo Jogo. `VidroOsd.Mostrar(pos)`: pos 0 = tudo Jogo, 1 = tudo Voz. Conta: `pos = 1 - mix / 255.0` (em `ModuloPopups.MostrarMix`). Conferir no fone real; se vier trocado, `popups.mix_invertido`.

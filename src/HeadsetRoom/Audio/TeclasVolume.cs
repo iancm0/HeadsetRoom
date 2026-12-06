@@ -8,7 +8,7 @@
 //   [HeadsetRoom.Audio.TeclasVolume]::Ligar()                 // false se o gancho nao foi instalado
 // COMO DESLIGAR: [HeadsetRoom.Audio.TeclasVolume]::Desligar()  (solta o gancho, para a thread de trabalho, libera o COM).
 //   Se o processo morrer, o Windows solta o gancho sozinho: as teclas voltam ao normal.
-// OPCOES: FiltroSaida (padrao: nome da saida padrao contem "Astro A50"); AceitarInjetadas (so para teste);
+// OPCOES: FiltroSaida (padrao: nome da saida padrao contem "Astro A50"); AceitarInjetadas (teclas de software, ex.: G HUB; o app liga por padrao);
 //   Reinstalar() refaz o gancho (o Windows remove ganchos lentos; ja e chamado sozinho ao voltar de suspensao/desbloqueio).
 // Cada tecla: +2% / -2% (multiplo de 2, 0-100); subir com mudo ligado desliga o mudo; mute alterna. Contexto proprio: Contexto.
 using System;
@@ -28,7 +28,7 @@ namespace HeadsetRoom.Audio
         public static Func<string, bool> FiltroSaida;           // nome amigavel da saida padrao -> tratar?
         public static string UltimoErro;                         // ultimo erro da thread de trabalho (diagnostico)
         public static int Chamadas, Tratadas;                   // contadores de diagnostico
-        public static bool AceitarInjetadas = false;            // true so em teste
+        public static bool AceitarInjetadas = false;            // o ModuloVolume define pelo ajustes.json (padrao true)
         public static event Action<int, bool> TeclaUsada;      // (nivel 0-100 apos o ajuste, mudo)
 
         public static Action<string> Log;                        // linhas de diagnostico (chamado de qualquer thread, nunca de dentro do gancho)

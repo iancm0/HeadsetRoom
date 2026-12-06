@@ -88,10 +88,11 @@ Arquivo: `%APPDATA%\HeadsetRoom\ajustes.json`, criado com valores neutros na pri
     "bateria": true,       // popup de bateria baixa
     "mix_invertido": false // true inverte o lado Voz/Jogo do popup do mix
   },
-  "volume": {              // estes três só são lidos ao iniciar (mudou? reinicie o app)
+  "volume": {              // estes só são lidos ao iniciar (mudou? reinicie o app)
     "sincronizar_game_voice": true,
     "sincronizar_mudo": true,
-    "tomar_teclas": true
+    "tomar_teclas": true,
+    "aceitar_teclas_injetadas": true // teclas de volume enviadas por software (ex.: G HUB)
   }
 }
 ```
@@ -105,7 +106,7 @@ Log: `%LOCALAPPDATA%\HeadsetRoom\headsetroom.log` (até cerca de 1 MB; depois vi
 - A **roda de volume do fone** e o **mudo da haste do microfone** não enviam sinal ao PC, então não há como mostrar popup para eles. Por isso o Windows manda no volume e a roda do fone fica no máximo.
 - Os ajustes enviados pelo app **não ficam gravados na base** (o painel tem a opção de gravar); por isso o app os reaplica ao conectar.
 - O **bipe do centro do ChatMix** é um som do próprio fone: não segue o volume do Windows e não desliga com o "Volume dos avisos".
-- Alguns teclados enviam as teclas de volume "por software" (ex.: pelo app do fabricante). Nesse caso o aviso nativo do Windows pode aparecer; ligue `"aceitar_teclas_injetadas": true` em `volume` no `ajustes.json` e reinicie o app.
+- Muitos teclados enviam as teclas de volume "por software" (ex.: pelo G HUB). O app aceita essas teclas por padrão (`"aceitar_teclas_injetadas": true` em `volume`); se algum programa seu precisar que elas passem direto para o Windows, mude para `false` e reinicie o app.
 - Testado **apenas no Windows 11** e com o **Astro A50 Gen 4**.
 
 ## Compilar

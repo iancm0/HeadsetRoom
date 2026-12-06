@@ -40,7 +40,7 @@ namespace HeadsetRoom.Modulos
 
             if (a.Volume.TomarTeclas)
             {
-                if (a.Volume.AceitarTeclasInjetadas) TeclasVolume.AceitarInjetadas = true;
+                TeclasVolume.AceitarInjetadas = a.Volume.AceitarTeclasInjetadas;
                 aoUsarTecla = aoMudarVolume;             // chamada dupla na mesma tecla e inofensiva (so atualiza o alvo)
                 TeclasVolume.TeclaUsada += aoUsarTecla;
                 teclasLigadas = TeclasVolume.Ligar();    // na thread da interface (precisa do laco de mensagens)

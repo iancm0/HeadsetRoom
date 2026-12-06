@@ -37,9 +37,10 @@ namespace HeadsetRoom
         [JsonPropertyName("sincronizar_game_voice")] public bool SincronizarGameVoice { get; set; } = true;
         [JsonPropertyName("sincronizar_mudo")] public bool SincronizarMudo { get; set; } = true;
         [JsonPropertyName("tomar_teclas")] public bool TomarTeclas { get; set; } = true;
-        // Teclas de volume "injetadas" por software (G HUB, AutoHotkey, apps de teclado...) so sao tomadas se isto estiver ligado.
-        // Teclado fisico comum nao e injetado. Se o log mostrar "ignorada por ser injetada", ligue esta opcao.
-        [JsonPropertyName("aceitar_teclas_injetadas")] public bool AceitarTeclasInjetadas { get; set; } = false;
+        // Teclas de volume "injetadas" por software tambem sao tomadas (padrao). Muitos teclados mandam as teclas de midia
+        // pelo app do fabricante (ex.: G HUB), e elas chegam como injetadas. Desligue so se algum programa seu precisar
+        // que as teclas injetadas passem direto para o Windows.
+        [JsonPropertyName("aceitar_teclas_injetadas")] public bool AceitarTeclasInjetadas { get; set; } = true;
     }
 
     public sealed class Ajustes
