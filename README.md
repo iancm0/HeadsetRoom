@@ -6,6 +6,8 @@
 
 Aplicativo de bandeja para Windows que controla fones sem precisar do software oficial. Compatível com o **Astro A50 Gen 4** (base USB `9886:002C`, no modo PC).
 
+> 🧩 **App feito em low-code.** O autor definiu o que o app devia fazer, decidiu o visual e testou tudo no uso real; o código foi escrito com ajuda de IA (Claude Code). Veja [Como foi feito](#como-foi-feito).
+
 > **Projeto não oficial, sem vínculo com a Logitech ou a ASTRO Gaming.**
 > "Astro", "A50" e "Logitech" são marcas de seus respectivos donos, citadas apenas para indicar compatibilidade.
 > Use por sua conta e risco. O app só envia comandos conhecidos e mapeados, e **nunca atualiza o firmware** do fone.
@@ -134,6 +136,13 @@ Opções de linha de comando (úteis para testar):
 ## Arquitetura e como adicionar outro fone
 
 Um processo só (WinForms, .NET 10) com três módulos (bateria, popups, volume) que conversam com o fone apenas pela interface `IFone`. Cada modelo de fone é um driver + uma classe de modelo, registrados em uma linha em `Registro.Modelos()`. Detalhes, regras (uma só dona da base USB) e passo a passo em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+
+## Como foi feito
+
+O HeadsetRoom é um projeto **low-code**: quem fez não escreveu o código à mão. O trabalho foi descrever o problema, pesquisar o comportamento do fone, escolher o visual (vidro, cores Voz/Jogo, fonte Inter) e testar cada parte com o fone de verdade. O código em C# foi gerado e revisado com ajuda de IA (Claude Code, da Anthropic), com uma regra fixa: nada vai para o fone sem estar mapeado e explicado.
+
+Contribuições de quem programa são bem-vindas: abra uma *issue* ou um *pull request*.
 
 ## Créditos
 
