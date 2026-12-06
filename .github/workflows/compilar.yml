@@ -1,0 +1,33 @@
+name: Compilar
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Só leitura: este fluxo apenas compila, não publica nada.
+permissions:
+  contents: read
+
+# Um por branch/PR: uma execução nova cancela a anterior que ainda está rodando.
+concurrency:
+  group: compilar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    name: compilar
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # O projeto é WinForms (net10.0-windows), por isso o runner é Windows.
+      - name: Compilar
+        run: dotnet build src/HeadsetRoom/HeadsetRoom.csproj -c Release

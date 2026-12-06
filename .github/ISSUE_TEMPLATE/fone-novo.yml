@@ -1,0 +1,62 @@
+name: Suporte a fone novo
+description: Pedir que o HeadsetRoom passe a funcionar com outro fone
+labels: ["fone-novo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suporte a fone novo exige informação técnica do aparelho. O HeadsetRoom **só envia comandos documentados**
+        (documentação pública, projetos open source como o HeadsetControl ou o A50 Control, ou captura do app oficial).
+        Não mande dados pessoais.
+  - type: input
+    id: modelo
+    attributes:
+      label: Marca e modelo exatos
+      placeholder: "ex.: Marca X, modelo Y-123 (versão sem fio)"
+    validations:
+      required: true
+  - type: input
+    id: vidpid
+    attributes:
+      label: VID:PID
+      description: |
+        Como achar: Gerenciador de Dispositivos → clique com o botão direito no dispositivo do fone (ou da base/dongle) →
+        Propriedades → aba Detalhes → propriedade "IDs de hardware". Procure algo como `USB\VID_9886&PID_002C`.
+      placeholder: "ex.: 9886:002C (USB\\VID_9886&PID_002C)"
+    validations:
+      required: true
+  - type: input
+    id: modo
+    attributes:
+      label: Modo ou base, se houver
+      description: Se o fone tem base, dongle ou modos (PC, console etc.), diga qual você usa.
+      placeholder: "ex.: base no modo PC"
+    validations:
+      required: true
+  - type: textarea
+    id: capturas
+    attributes:
+      label: Capturas USB/HID (opcional)
+      description: |
+        Se você sabe capturar o tráfego do app oficial (ex.: Wireshark + USBPcap), descreva o que fez ou anexe o arquivo.
+        **Não envie dados pessoais** (confira o conteúdo antes de anexar).
+    validations:
+      required: false
+  - type: dropdown
+    id: headsetcontrol
+    attributes:
+      label: O HeadsetControl já suporta esse fone?
+      description: Veja a lista em https://github.com/Sapd/HeadsetControl
+      options:
+        - Não sei
+        - Sim
+        - Não
+    validations:
+      required: false
+  - type: checkboxes
+    id: testar
+    attributes:
+      label: Testes
+      options:
+        - label: Aceito testar versões de teste (builds) no meu fone.
+          required: false

@@ -1,0 +1,30 @@
+name: Pedido de recurso
+description: Uma ideia de melhoria ou recurso novo
+labels: ["melhoria"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de pedir, procure nas issues se alguém já sugeriu algo parecido.
+        Para suporte a um fone novo, use o formulário "Suporte a fone novo".
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual é o problema ou a necessidade?
+      description: Conte a situação em que isso faria falta.
+    validations:
+      required: true
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+      description: Como você imagina que funcionaria?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Outras formas de resolver, ou o que você faz hoje para contornar.
+    validations:
+      required: false

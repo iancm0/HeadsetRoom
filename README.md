@@ -142,7 +142,10 @@ Um processo só (WinForms, .NET 10) com três módulos (bateria, popups, volume)
 
 O HeadsetRoom é um projeto **low-code**: quem fez não escreveu o código à mão. O trabalho foi descrever o problema, pesquisar o comportamento do fone, escolher o visual (vidro, cores Voz/Jogo, fonte Inter) e testar cada parte com o fone de verdade. O código em C# foi gerado e revisado com ajuda de IA (Claude Code, da Anthropic), com uma regra fixa: nada vai para o fone sem estar mapeado e explicado.
 
-Contribuições de quem programa são bem-vindas: abra uma *issue* ou um *pull request*.
+## Como contribuir
+
+Contribuições são bem-vindas! Leia o [CONTRIBUTING.md](CONTRIBUTING.md), o [Código de Conduta](CODE_OF_CONDUCT.md) e, para falhas de segurança, o [SECURITY.md](SECURITY.md).
+Regra principal: **nunca mande ao fone comandos HID não documentados ou adivinhados**; todo comando novo precisa de uma fonte citada no PR.
 
 ## Créditos
 

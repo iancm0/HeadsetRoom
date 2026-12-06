@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Perguntas e ideias
+    url: https://github.com/iancm0/HeadsetRoom/discussions
+    about: Dúvidas, conversa e ideias soltas ficam nas Discussions.
+  - name: Falha de segurança
+    url: https://github.com/iancm0/HeadsetRoom/security/advisories/new
+    about: Relate em privado; não abra issue pública para falhas de segurança.

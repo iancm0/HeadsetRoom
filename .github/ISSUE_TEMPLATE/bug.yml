@@ -1,0 +1,68 @@
+name: Bug
+description: Algo não funciona como deveria
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar! Quanto mais detalhe, mais fácil de resolver.
+        Não coloque dados pessoais (caminhos com seu nome de usuário, e-mails etc.).
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do HeadsetRoom
+      description: Veja na aba "Sobre" do painel ou no nome da release que você baixou.
+      placeholder: "ex.: 0.1.1"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versão do Windows
+      placeholder: "ex.: Windows 11 24H2"
+    validations:
+      required: true
+  - type: input
+    id: fone
+    attributes:
+      label: Modelo do fone
+      placeholder: "ex.: Astro A50 Gen 4 (base no modo PC)"
+    validations:
+      required: true
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: esperava
+    attributes:
+      label: O que você esperava que acontecesse
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Trecho do log (opcional)
+      description: |
+        O log fica em `%LOCALAPPDATA%\HeadsetRoom\headsetroom.log`.
+        **Antes de colar, tire dados pessoais** (caminhos com seu nome de usuário, e-mails etc.).
+      render: text
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Procurei nas issues se já existe algo parecido.
+          required: true
